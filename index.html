@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somalia Halfmoon Restoration Campaign</title>
+  <style>
+    /* ── Reset & base ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sand:    #f5efe0;
+      --tan:     #d4b483;
+      --brown:   #7b4b1a;
+      --green:   #2e7d32;
+      --lgreen:  #66bb6a;
+      --dgreen:  #1b5e20;
+      --sky:     #e3f2fd;
+      --ink:     #1a1a1a;
+      --mid:     #555;
+      --white:   #ffffff;
+      --card-bg: #ffffffdd;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(0,0,0,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--sand);
+      line-height: 1.7;
+    }
+
+    /* ── Nav ────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dgreen);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    nav .brand {
+      color: var(--white); font-weight: 700; font-size: 1rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none; display: flex; gap: 1.6rem;
+    }
+    nav ul a {
+      color: #c8e6c9; text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--white); }
+
+    /* ── Hero ───────────────────────────────────────────────────────── */
+    #hero {
+      background: linear-gradient(135deg, #1b5e20 0%, #33691e 40%, #795548 100%);
+      color: var(--white);
+      padding: 7rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='2'/%3E%3C/svg%3E") repeat;
+    }
+    #hero .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    #hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800; line-height: 1.15;
+      max-width: 780px; margin: 0 auto 1.2rem;
+    }
+    #hero h1 span { color: #a5d6a7; }
+    #hero p {
+      max-width: 620px; margin: 0 auto 2.4rem;
+      font-size: 1.1rem; opacity: 0.88;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 999px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .btn-primary   { background: #a5d6a7; color: var(--dgreen); }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.5); color: var(--white); margin-left: 0.8rem; }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+      background: rgba(0,0,0,0.25);
+      margin-top: 4rem;
+    }
+    .stat-item {
+      flex: 1 1 180px; max-width: 240px;
+      padding: 1.2rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .num {
+      font-size: 2rem; font-weight: 800; color: #a5d6a7;
+      display: block;
+    }
+    .stat-item .lbl {
+      font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ── Section wrapper ────────────────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+    section:nth-child(even) { background: var(--white); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--green);
+      display: block; margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; margin-bottom: 0.8rem;
+    }
+    .section-sub {
+      color: var(--mid); max-width: 680px; margin-bottom: 2.4rem;
+      font-size: 1.05rem;
+    }
+
+    /* ── Chart figure ───────────────────────────────────────────────── */
+    .chart-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .chart-wrap img {
+      width: 100%; height: auto; display: block;
+    }
+    .chart-caption {
+      padding: 0.9rem 1.2rem;
+      font-size: 0.82rem; color: var(--mid);
+      border-top: 1px solid #eee;
+      background: #fafafa;
+    }
+
+    /* ── Two-column layout ──────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem; align-items: start;
+    }
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+
+    /* ── Crisis cards ───────────────────────────────────────────────── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.6rem;
+      border-left: 4px solid var(--brown);
+    }
+    .card.green { border-left-color: var(--green); }
+    .card.sky   { border-left-color: #1976d2; }
+    .card .card-num {
+      font-size: 2rem; font-weight: 800;
+      color: var(--brown); margin-bottom: 0.2rem;
+    }
+    .card.green .card-num { color: var(--green); }
+    .card.sky   .card-num { color: #1976d2; }
+    .card p { font-size: 0.9rem; color: var(--mid); }
+
+    /* ── Solution / halfmoon section ────────────────────────────────── */
+    #solution { background: linear-gradient(180deg, #f1f8e9 0%, #e8f5e9 100%); }
+    .process-steps {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin: 2rem 0;
+    }
+    .step {
+      flex: 1 1 160px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .step .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green); color: var(--white);
+      font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.8rem;
+    }
+    .step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .step p  { font-size: 0.82rem; color: var(--mid); }
+
+    /* ── Benefits table ─────────────────────────────────────────────── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem; margin: 2rem 0;
+    }
+    .benefit {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .benefit .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .benefit .val  { font-size: 1.6rem; font-weight: 800; color: var(--dgreen); }
+    .benefit .desc { font-size: 0.82rem; color: var(--mid); margin-top: 0.2rem; }
+
+    /* ── Campaign scale ─────────────────────────────────────────────── */
+    #scale { background: var(--dgreen); color: var(--white); }
+    #scale .section-label { color: #a5d6a7; }
+    #scale .section-title { color: var(--white); }
+    #scale .section-sub   { color: #c8e6c9; }
+    .scale-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.4rem; margin-top: 2rem;
+    }
+    .scale-card {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.4rem; text-align: center;
+      transition: background 0.2s;
+    }
+    .scale-card:hover { background: rgba(255,255,255,0.18); }
+    .scale-card .sv { font-size: 2.2rem; font-weight: 800; color: #a5d6a7; }
+    .scale-card .sl { font-size: 0.85rem; color: #c8e6c9; margin-top: 0.3rem; }
+
+    /* ── CTA ────────────────────────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(135deg, #33691e, #1b5e20);
+      color: var(--white); text-align: center;
+      padding: 5rem 2rem;
+    }
+    #cta h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 1rem; }
+    #cta p  { max-width: 580px; margin: 0 auto 2rem; opacity: 0.85; font-size: 1.05rem; }
+
+    /* ── Video section ──────────────────────────────────────────────── */
+    #video-section { background: #111; padding: 5rem 2rem; }
+    #video-section .section-label { color: var(--lgreen); }
+    #video-section .section-title { color: var(--white); }
+    #video-section .section-sub   { color: #aaa; }
+    .video-container {
+      max-width: 960px; margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+    }
+    .video-container video {
+      width: 100%; height: auto; display: block;
+    }
+    .video-meta {
+      background: #1e1e1e;
+      padding: 1rem 1.4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .video-meta span { color: #888; font-size: 0.82rem; }
+    .video-meta strong { color: #ccc; }
+
+    /* ── Footer ─────────────────────────────────────────────────────── */
+    footer {
+      background: #0a0a0a; color: #666;
+      text-align: center; padding: 2rem 1rem;
+      font-size: 0.82rem;
+    }
+    footer a { color: #888; }
+
+    /* ── Divider ─────────────────────────────────────────────────────── */
+    .divider {
+      width: 48px; height: 4px;
+      background: var(--green);
+      border-radius: 2px; margin-bottom: 1.5rem;
+    }
+    #scale .divider { background: #a5d6a7; }
+    #video-section .divider { background: var(--lgreen); }
+    #cta .divider { background: #a5d6a7; margin: 0 auto 1.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ════════════════════════════════════ -->
+<nav>
+  <a class="brand" href="#">🌿 Halfmoon Campaign</a>
+  <ul>
+    <li><a href="#crisis">The Crisis</a></li>
+    <li><a href="#solution">The Solution</a></li>
+    <li><a href="#scale">Campaign Scale</a></li>
+    <li><a href="#video-section">Watch Video</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════════════ -->
+<section id="hero">
+  <div class="pill">Somalia · Rangeland Restoration</div>
+  <h1>Restoring Somalia's Rangelands<br/><span>One Halfmoon at a Time</span></h1>
+  <p>
+    Over 60% of Somalia's rangelands are severely degraded. The halfmoon earthwork technique
+    — a simple semicircular bund dug by pastoralist communities — captures runoff, rebuilds
+    soil moisture, and reverses desertification at a cost of just $15 per unit.
+  </p>
+  <a href="#solution" class="btn btn-primary">See How It Works</a>
+  <a href="#video-section" class="btn btn-secondary">Watch Video ↓</a>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="num">60%+</span>
+      <span class="lbl">Rangelands degraded</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">$15</span>
+      <span class="lbl">Cost per halfmoon</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">3 m³</span>
+      <span class="lbl">Runoff captured / yr</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">55%</span>
+      <span class="lbl">Vegetation cover gain</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">4.5M</span>
+      <span class="lbl">Pastoralists at risk</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CRISIS ═════════════════════════════════ -->
+<section id="crisis">
+  <div class="section-inner">
+
+    <!-- Economic Context -->
+    <span class="section-label">The Crisis — Part 1</span>
+    <h2 class="section-title">Somalia's Economy Under Strain</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Livestock contributes over 40% of GDP and 80% of export earnings, yet the pastoral
+      economy is in freefall as rangelands deteriorate and climate shocks intensify.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">40%</div>
+        <p>Livestock share of GDP — the backbone of Somalia's rural economy and primary livelihood for pastoralists.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">80%</div>
+        <p>Export earnings from livestock exports. Degraded rangelands directly undermine Somalia's foreign exchange.</p>
+      </div>
+      <div class="card sky">
+        <div class="card-num sky">70%</div>
+        <p>Of the population depends on agropastoral livelihoods — making rangeland health a national priority.</p>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <img src="figures/task1_somalia_economy.png" alt="Somalia Economic Indicators Chart" loading="lazy" />
+      <div class="chart-caption">
+        <strong>Fig. 1</strong> — Somalia macroeconomic indicators and sectoral breakdown (CCDR 2026 data).
+        Note the outsized contribution of the pastoral sector to GDP versus infrastructure investment.
+      </div>
+    </div>
+
+    <!-- Drought -->
+    <div style="margin-top: 4rem;">
+      <span class="section-label">The Crisis — Part 2</span>
+      <h2 class="section-title">Drought Events Are Intensifying</h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Somalia experienced 9 major droughts between 1980 and 2023. Frequency, severity, and
+        economic losses have all increased sharply over the past decade, with the 2011 and 2022
+        droughts each causing catastrophic livestock and crop losses.
+      </p>
+      <div class="chart-wrap">
+        <img src="figures/task2_drought_impact.png" alt="Somalia Drought Events Chart" loading="lazy" />
+        <div class="chart-caption">
+          <strong>Fig. 2</strong> — EM-DAT drought event timeline for Somalia (1980–2023).
+          Bubble size and colour reflect economic damage. Mortality and affected population figures
+          are drawn directly from EM-DAT records.
+        </div>
+      </div>
+    </div>
+
+    <!-- Deforestation -->
+    <div style="margin-top: 4rem;">
+      <span class="section-label">The Crisis — Part 3</span>
+      <h2 class="section-title">Deforestation Compounds the Problem</h2>
+      <div class="divider"></div>
+      <p class="section-sub">
+        Somalia loses an estimated 400,000–600,000 hectares of woodland annually to charcoal
+        production, agricultural encroachment, and overgrazing. Deforestation exposes bare soil
+        to wind and water erosion, accelerating rangeland collapse.
+      </p>
+      <div class="chart-wrap">
+        <img src="figures/task3_deforestation.png" alt="Somalia Deforestation Chart" loading="lazy" />
+        <div class="chart-caption">
+          <strong>Fig. 3</strong> — Hansen Global Forest Change analysis for Somalia (2001–2023).
+          Annual tree-cover loss by primary driver, with cumulative loss trajectory and canopy-cover
+          context.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SOLUTION ═══════════════════════════════ -->
+<section id="solution">
+  <div class="section-inner">
+    <span class="section-label">The Solution</span>
+    <h2 class="section-title">The Halfmoon Technique</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      A halfmoon (demi-lune) is a semicircular earthen bund dug by hand on degraded sloped land.
+      The flat (diameter) side faces upslope; rainfall runs down and is trapped inside the crescent,
+      recharging soil moisture and enabling natural vegetation recovery.
+    </p>
+
+    <!-- Process steps -->
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Site Selection</h4>
+        <p>A 2–5 m radius semicircle is marked on degraded sloped land, diameter facing upslope.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Community Digging</h4>
+        <p>A small earthen bund (~25 cm high) is shaped by hand. No machinery needed — $15 per unit.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Water Capture</h4>
+        <p>Rain runs down the slope and pools inside the crescent. Soil absorbs ~3 m³ of water per year.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Vegetation Grows</h4>
+        <p>Grasses and shrubs regenerate inside the bund within 2 seasons; cover increases 3–5×.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Ecosystem Returns</h4>
+        <p>Restored vegetation supports livestock grazing, reduces erosion, and sequesters carbon.</p>
+      </div>
+    </div>
+
+    <!-- Stages image -->
+    <div class="chart-wrap" style="margin-top: 1rem;">
+      <img src="figures/task4_halfmoon_stages.png" alt="Halfmoon Restoration Stages" loading="lazy" />
+      <div class="chart-caption">
+        <strong>Fig. 4</strong> — Ecological recovery stages in a halfmoon site: from bare cracked
+        soil through early grass establishment, shrub regeneration, canopy closure, and full
+        ecosystem restoration. Each panel represents a schematic cross-section or snapshot.
+      </div>
+    </div>
+
+    <!-- Per-unit benefits -->
+    <div style="margin-top: 3rem;">
+      <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:0.5rem;">Per-Halfmoon Benefits</h3>
+      <p style="color:var(--mid); margin-bottom:1.5rem; font-size:0.95rem;">Each unit delivers measurable, compounding returns across water, vegetation, livestock, and carbon outcomes.</p>
+      <div class="benefits-grid">
+        <div class="benefit">
+          <div class="icon">💧</div>
+          <div class="val">3.0 m³</div>
+          <div class="desc">Runoff captured per year</div>
+        </div>
+        <div class="benefit">
+          <div class="icon">🌿</div>
+          <div class="val">55%</div>
+          <div class="desc">Vegetation cover increase</div>
+        </div>
+        <div class="benefit">
+          <div class="icon">🐄</div>
+          <div class="val">+18%</div>
+          <div class="desc">Dry-season forage gain</div>
+        </div>
+        <div class="benefit">
+          <div class="icon">🌱</div>
+          <div class="val">0.12 t CO₂</div>
+          <div class="desc">Carbon sequestered / year</div>
+        </div>
+        <div class="benefit">
+          <div class="icon">💰</div>
+          <div class="val">$15</div>
+          <div class="desc">Construction cost</div>
+        </div>
+        <div class="benefit">
+          <div class="icon">📈</div>
+          <div class="val">&lt; 3 yr</div>
+          <div class="desc">Payback period</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SCALE ══════════════════════════════════ -->
+<section id="scale">
+  <div class="section-inner">
+    <span class="section-label">Campaign Scale</span>
+    <h2 class="section-title">Reaching 4.5 Million Pastoralists</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      To meaningfully restore Somalia's degraded rangelands and protect pastoral livelihoods,
+      the campaign targets construction of 500,000 halfmoons over five years — covering
+      approximately 25,000 hectares of priority restoration zones.
+    </p>
+    <div class="scale-cards">
+      <div class="scale-card">
+        <div class="sv">500,000</div>
+        <div class="sl">Halfmoons to build (5-year target)</div>
+      </div>
+      <div class="scale-card">
+        <div class="sv">25,000 ha</div>
+        <div class="sl">Priority restoration area</div>
+      </div>
+      <div class="scale-card">
+        <div class="sv">$7.5M</div>
+        <div class="sl">Total construction budget</div>
+      </div>
+      <div class="scale-card">
+        <div class="sv">60,000 t</div>
+        <div class="sl">CO₂ sequestered annually at scale</div>
+      </div>
+      <div class="scale-card">
+        <div class="sv">1.5M m³</div>
+        <div class="sl">Annual water captured at scale</div>
+      </div>
+      <div class="scale-card">
+        <div class="sv">18 regions</div>
+        <div class="sl">Target Federal Member States</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; background: rgba(255,255,255,0.08); border-radius: var(--radius); padding: 2rem;">
+      <h3 style="color:#a5d6a7; font-size:1.15rem; font-weight:700; margin-bottom:0.8rem;">Implementation Pathway</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1.2rem;">
+        <div>
+          <div style="color:#a5d6a7; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.3rem;">Year 1–2</div>
+          <div style="color:#c8e6c9; font-size:0.9rem;">Pilot sites in 4 Federal Member States. 50,000 halfmoons. Community mobilisation, training of trainers, baseline monitoring.</div>
+        </div>
+        <div>
+          <div style="color:#a5d6a7; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.3rem;">Year 3–4</div>
+          <div style="color:#c8e6c9; font-size:0.9rem;">National scale-up to 250,000 cumulative halfmoons. Integration with Food for Assets & FFA programmes.</div>
+        </div>
+        <div>
+          <div style="color:#a5d6a7; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.3rem;">Year 5</div>
+          <div style="color:#c8e6c9; font-size:0.9rem;">500,000 halfmoon target reached. Community-led maintenance model established. Carbon credit revenue reinvested.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA ════════════════════════════════════ -->
+<section id="cta">
+  <div class="divider"></div>
+  <h2>Join the Restoration Movement</h2>
+  <p>
+    Every halfmoon built is a promise kept to a pastoralist family — water in the dry season,
+    grass for their herd, soil that holds the land together.
+  </p>
+  <a href="#video-section" class="btn btn-primary" style="font-size:1rem; padding:0.85rem 2.4rem;">
+    Watch the Full Video ↓
+  </a>
+</section>
+
+<!-- ═══════════════════════════ VIDEO ══════════════════════════════════ -->
+<section id="video-section">
+  <div class="section-inner" style="text-align:center;">
+    <span class="section-label">See It In Action</span>
+    <h2 class="section-title">How Halfmoons Work</h2>
+    <div class="divider" style="margin: 0 auto 1.5rem;"></div>
+    <p class="section-sub" style="margin: 0 auto 2.5rem;">
+      A 30-second ground-level visualisation of the full halfmoon restoration cycle —
+      from bare cracked dryland through to a thriving pastoral landscape.
+    </p>
+
+    <div class="video-container">
+      <video controls preload="metadata" poster="">
+        <source src="figures/halfmoon_how_it_works.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-meta">
+        <span>Somalia Halfmoon Restoration Campaign &mdash; Visualisation</span>
+        <strong style="color:#66bb6a;">30 sec &nbsp;·&nbsp; MP4 &nbsp;·&nbsp; H.264</strong>
+      </div>
+    </div>
+
+    <p style="color:#555; font-size:0.85rem; margin-top:1.5rem;">
+      Animation generated from modelled ecological recovery parameters. Six scenes at 30 fps.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═════════════════════════════════ -->
+<footer>
+  <p>Somalia Halfmoon Rangeland Restoration Campaign &mdash; Analysis &amp; Visualisation</p>
+  <p style="margin-top:0.4rem;">
+    Data sources: EM-DAT, Hansen GFC, World Bank CCDR 2026, FAO, IUCN Regreening Africa, WFP FFA Manual.
+  </p>
+</footer>
+
+</body>
+</html>
